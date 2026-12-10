@@ -26,3 +26,23 @@ Thumbs.db
 *.mp4
 ixl_config*.txt
 *.session
+
+# 凭据/会话状态（绝不入库）
+.env
+.env.*
+*.env
+cookies.txt
+*cookies*.json
+*storage_state*.json
+*auth*.json
+.netrc
+.netrc.*
+id_rsa*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 打包中间产物
+release/_stage/
+*.zip.tmp

@@ -123,6 +123,18 @@ ixl_screenshots/       截屏输出（运行时生成，已 gitignore）
 - [debaet/IXLMultiBot](https://github.com/debaet/IXLMultiBot) —— Selenium 驱动、抓题/自动答/刷时长路线，另一条思路；本仓库走的是纯桌面截图，不依赖浏览器自动化。
 - 如果你有 Selenium + ChromeDriver 环境、想按 lesson URL 批量刷，那条路线更省鼠标操作；`selenium-bot/` 目录已归档一份适配 Selenium 4 的改造版。
 
+## 发布版本
+
+当前版本 **v1.0.0**，发布说明见 [`RELEASE_NOTES.md`](RELEASE_NOTES.md)。
+
+打包产物：`release/ixl-auto-helper-v1.0.0.zip`（仅含程序文件与文档，不含运行期产物与任何凭据）。解压后双击 `install_ixl_helper.bat` 即可。
+
+## 贡献与署名
+
+本仓库以中性署名发布，版权与贡献者记为 `ixl-auto-helper contributors`，联系方式统一使用 `ixl-auto-helper@users.noreply.github.com`。
+
 ## License
 
 MIT
+
+Copyright (c) 2025 ixl-auto-helper contributors
