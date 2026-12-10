@@ -25,8 +25,11 @@ class Config:
     CHECK_INTERVAL = 2
     # Submit 按钮检测区域（可根据屏幕分辨率调整）
     SUBMIT_REGION = None  # None 表示全屏检测，或设置为 (left, top, right, bottom)
-    # AI API 配置
-    AI_API_URL = "http://localhost:3000/api/chat"  # 本地 OpenClaw API
+    # AI API 配置（全部从环境变量注入，仓库内不含任何真实地址或密钥）
+    #   IXL_AI_API_URL   —— 接口地址，缺省 http://localhost:3000/api/chat
+    #   IXL_AI_API_KEY   —— 接口密钥，缺省为空（本地服务通常不需要）
+    AI_API_URL = os.environ.get("IXL_AI_API_URL", "http://localhost:3000/api/chat")
+    AI_API_KEY = os.environ.get("IXL_AI_API_KEY", "")
     # 置信度阈值
     CONFIDENCE_THRESHOLD = 0.7
 
@@ -94,14 +97,17 @@ class IXLAutoHelper:
 """
 
         try:
-            # 这里调用本地 AI API
-            # 实际使用时需要根据你的 OpenClaw 配置调整
+            # 这里调用 AI API（地址与密钥由环境变量注入，见 Config）
+            headers = {}
+            if Config.AI_API_KEY:
+                headers["Authorization"] = f"Bearer {Config.AI_API_KEY}"
             response = requests.post(
                 Config.AI_API_URL,
                 json={
                     "message": prompt,
                     "image": base64_image
                 },
+                headers=headers,
                 timeout=30
             )
             

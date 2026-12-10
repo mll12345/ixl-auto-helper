@@ -60,6 +60,22 @@ pip install -r requirements.txt
 4. `selenium-bot/` 内的 XPath 基于 2021 年的页面结构，现版本大概率失效，需按当前 DOM 重抓。
 5. 全自动档的判题质量取决于所接入的 AI 接口，本仓库不附带任何模型或凭据。
 
+## 四之二、接口配置方式（环境变量注入）
+
+仓库内不保存任何真实接口地址或密钥。`ixl_auto_helper.py` 从环境变量读取：
+
+| 变量 | 作用 | 缺省值 |
+| --- | --- | --- |
+| `IXL_AI_API_URL` | 判题接口地址 | `http://localhost:3000/api/chat` |
+| `IXL_AI_API_KEY` | 接口密钥，设置后以 `Authorization: Bearer` 头发送 | 空（不带该头） |
+
+```bat
+set IXL_AI_API_URL=[API_BASE]/api/chat
+set IXL_AI_API_KEY=[API_KEY]
+```
+
+PowerShell 用 `$env:IXL_AI_API_URL="[API_BASE]/api/chat"`，bash 用 `export`。密钥不要写进脚本、不要提交到仓库。
+
 ## 五、使用范围与免责
 
 本工具为桌面自动化脚本，仅通过屏幕截图与鼠标点击与前台窗口交互，不注入浏览器进程、不读写任何站点的账号体系、不包含任何自动注册或批量登录逻辑。

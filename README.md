@@ -90,7 +90,23 @@ python ixl_auto_helper.py
 # 3 = 只截图
 ```
 
-改 `Config.AI_API_URL`（默认 `http://localhost:3000/api/chat`）指向你自己的接口；返回体期望字段：
+接口地址与密钥全部走环境变量注入，仓库内不含任何真实地址或密钥：
+
+```bash
+# Windows CMD
+set IXL_AI_API_URL=[API_BASE]/api/chat
+set IXL_AI_API_KEY=[API_KEY]
+
+# PowerShell
+$env:IXL_AI_API_URL="[API_BASE]/api/chat"
+$env:IXL_AI_API_KEY="[API_KEY]"
+
+# bash / Git Bash
+export IXL_AI_API_URL="[API_BASE]/api/chat"
+export IXL_AI_API_KEY="[API_KEY]"
+```
+
+未设置时 `IXL_AI_API_URL` 缺省为 `http://localhost:3000/api/chat`（本地自建服务），`IXL_AI_API_KEY` 缺省为空（不带 `Authorization` 头）。返回体期望字段：
 
 ```json
 {"article_summary": "...", "correct_option": "选项2", "reasoning": "..."}
