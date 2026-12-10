@@ -16,3 +16,13 @@ ixl_config.txt
 .idea/
 .DS_Store
 Thumbs.db
+
+# 截图/导出物（含本地环境信息，不入库）
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.mp4
+ixl_config*.txt
+*.session
