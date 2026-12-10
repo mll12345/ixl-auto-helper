@@ -76,6 +76,11 @@ python ixl_smart_helper.py
 
 `ixl_smart_helper.py` 里 `lower_blue/upper_blue`（选项圆点）与 `lower_green/upper_green`（Submit 绿色按钮）是颜色阈值，IXL 改版换色时调这两组。
 
+颜色阈值速查（均为 OpenCV BGR 三通道上下界）：
+
+- 选项圆点：`lower=[80,100,150]` / `upper=[140,200,255]`，轮廓面积过滤 `50 < area < 500`，按 y 轴排序取前 4 个
+- Submit 按钮：`lower=[0,150,0]` / `upper=[100,255,100]`，仅在屏幕右下 `x∈[0.70,0.95]w, y∈[0.80,0.95]h` 内搜索，取最大轮廓质心
+
 ## 全自动档（实验）
 
 ```bash
@@ -91,6 +96,8 @@ python ixl_auto_helper.py
 {"article_summary": "...", "correct_option": "选项2", "reasoning": "..."}
 ```
 
+`Config.CHECK_INTERVAL`（默认 2s）控制轮询间隔，`Config.CONFIDENCE_THRESHOLD`（0.7）是判题置信度门槛。
+
 ## 文件结构
 
 ```
@@ -100,6 +107,7 @@ ixl_smart_helper.py    OpenCV 颜色识别定位选项与 Submit
 ixl_auto_helper.py     OCR + AI API 全自动流水线
 install_ixl_helper.bat 一键装依赖
 docs/README_IXL.md     早期中文速查说明
+selenium-bot/          另一条路线：Selenium + ChromeDriver 浏览器自动化（源自 debaet/IXLMultiBot 的现代化改造）
 ixl_screenshots/       截屏输出（运行时生成，已 gitignore）
 ```
 
@@ -109,6 +117,11 @@ ixl_screenshots/       截屏输出（运行时生成，已 gitignore）
 2. `pyautogui.FAILSAFE = True`：鼠标猛推到屏幕左上角可急停。
 3. 分辨率/缩放变化（125%、150%）会整体偏移，换环境就重跑一次校准。
 4. 全自动档的 OCR 与颜色识别都对主题、字体敏感，实际以手动档为主、自动档为辅。
+
+## 相关项目
+
+- [debaet/IXLMultiBot](https://github.com/debaet/IXLMultiBot) —— Selenium 驱动、抓题/自动答/刷时长路线，另一条思路；本仓库走的是纯桌面截图，不依赖浏览器自动化。
+- 如果你有 Selenium + ChromeDriver 环境、想按 lesson URL 批量刷，那条路线更省鼠标操作；`selenium-bot/` 目录已归档一份适配 Selenium 4 的改造版。
 
 ## License
 
